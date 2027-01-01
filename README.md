@@ -2,38 +2,39 @@
 
 ## Project Overview
 
-This project explores bike rental demand using Machine Learning techniques. It focuses on understanding demand patterns, performing data analysis, engineering useful features, and comparing different machine learning models.
+This project focuses on analyzing bike rental demand and applying Machine Learning techniques to understand and predict bike rental patterns.
+
+The project includes Exploratory Data Analysis (EDA), Feature Engineering, Demand Classification, Regression Models, and Model Evaluation.
 
 ## Objectives
 
-- Analyze bike rental demand data.
-- Perform data cleaning and preprocessing.
-- Extract useful features from date and time.
-- Visualize demand patterns.
-- Build and compare machine learning models.
-- Evaluate model performance using standard metrics.
+- Analyze bike rental demand patterns.
+- Understand the relationship between weather and bike rentals.
+- Perform data preprocessing and feature engineering.
+- Classify bike demand into Low, Medium, and High categories.
+- Build and compare multiple regression models.
+- Evaluate model performance using appropriate metrics.
 
-## Dataset
+## Dataset Information
 
-- **Total Records:** 10,886
-- **Original Features:** 9
-- **Target Variable (Regression):** `count`
-- **Target Variable (Classification):** `demand_level`
-- **Dataset File:** `ola.csv`
+- Dataset file: `ola.csv`
+- Total records: 10,886
+- Original features: 9
+- Date range: January 2011 – March 2012
+- Target variable for regression: `count`
+- Target variable for classification: `demand_level`
 
-The dataset contains the following information:
+### Original Dataset Columns
 
-- Datetime
-- Season
-- Weather
-- Temperature
-- Humidity
-- Windspeed
-- Casual users
-- Registered users
-- Total rental count
-
-**Note:** The dataset was provided as `ola.csv`, but its original source has not been independently verified. Therefore, it is not confirmed as official Ola company data.
+- `datetime`
+- `season`
+- `weather`
+- `temp`
+- `humidity`
+- `windspeed`
+- `casual`
+- `registered`
+- `count`
 
 ## Technologies Used
 
@@ -48,59 +49,66 @@ The dataset contains the following information:
 ## Project Workflow
 
 1. Data Loading
-2. Data Understanding and Cleaning
-3. Exploratory Data Analysis (EDA)
-4. Feature Engineering
-5. Demand Classification
-6. Regression Model Development
-7. Model Evaluation
-8. Model Comparison
+2. Data Understanding
+3. Data Cleaning
+4. Exploratory Data Analysis
+5. Feature Engineering
+6. Bike Demand Classification
+7. Regression Model Development
+8. Model Evaluation
+9. Model Comparison
 
 ## Feature Engineering
 
-The following features were created from the existing dataset:
+The following features were created:
 
 - Hour
-- Day of the week
+- Day of the Week
 - Month
 - Year
-- Weekend indicator
-- Peak hour indicator
-- Hour sine and cosine features
-- Month sine and cosine features
+- Weekend Indicator
+- Peak Hour Indicator
+- Hour Sine and Cosine
+- Month Sine and Cosine
 
-These features help represent date and time information for machine learning experiments.
+The final processed dataset contains 10,886 records and 20 columns.
 
-## Machine Learning Models
+## Exploratory Data Analysis
 
-### Classification
+The project includes visualizations such as:
 
-- Random Forest Classifier
+- Average Bike Demand by Hour
+- Bike Demand Distribution
+- Average Daily Bike Demand
+- Weekday vs Weekend Demand
+- Feature Correlation Heatmap
+- Actual vs Predicted Bike Demand
 
-The ride demand was classified into three categories:
+## Classification Model
 
-- Low Demand
-- Medium Demand
-- High Demand
+**Algorithm:** Random Forest Classifier
 
-### Regression
+Bike demand was classified into three categories:
 
-- Baseline Model
-- Linear Regression
-- Decision Tree Regressor
-- Random Forest Regressor
+- Low
+- Medium
+- High
 
-## Classification Results
+**Classification Accuracy:** 31.04%
 
-The Random Forest Classifier was used to classify bike rental demand into three categories: Low, Medium and High.
+The classification results indicate that the model has limited predictive performance with the selected features.
 
-The model achieved approximately **31% classification accuracy**.
+## Regression Models
 
-This indicates that the classification model had limited predictive performance.
+Three regression algorithms were implemented:
 
-## Regression Model Results
+1. Linear Regression
+2. Decision Tree Regressor
+3. Random Forest Regressor
 
-The regression models were evaluated using Mean Absolute Error (MAE), Root Mean Squared Error (RMSE), and R² Score.
+A Baseline Model using `DummyRegressor` was also implemented for comparison.
+
+### Final Model Comparison
 
 | Model | MAE | RMSE | R² Score |
 |---|---:|---:|---:|
@@ -109,25 +117,28 @@ The regression models were evaluated using Mean Absolute Error (MAE), Root Mean 
 | Random Forest | 52.502 | 61.631 | -0.045 |
 | Decision Tree | 69.505 | 84.844 | -0.980 |
 
-## Key Findings
+### Model Evaluation
 
-- The dataset contains 10,886 records.
-- Date and time features were extracted through feature engineering.
-- Demand was divided into Low, Medium and High categories.
-- A Random Forest Classifier achieved approximately 31% accuracy.
-- Four regression approaches were evaluated.
-- The baseline model achieved the lowest MAE.
-- The regression models did not outperform the baseline model.
-- The results indicate that the selected features provided limited predictive information for estimating ride demand.
+The Baseline Model achieved the lowest MAE of 51.765.
 
-## Project Files
+The Linear Regression and Random Forest models produced similar results, while the Decision Tree model performed comparatively worse.
 
-- `Ola_Bike_Demand_Prediction.ipynb` – Jupyter Notebook containing data analysis, feature engineering and model development.
-- `ola.csv` – Dataset used in the project.
-- `requirements.txt` – Python libraries required to run the project.
-- `README.md` – Project documentation.
+The near-zero and negative R² scores indicate that the regression models did not explain the variation in bike rental demand effectively.
 
-## How to Run
+The results demonstrate the importance of selecting informative features and evaluating machine learning models against a baseline.
+
+## Project Structure
+
+```text
+Ola-Bike-Ride-Demand-Prediction/
+│
+├── Ola_Bike_Demand_Prediction.ipynb
+├── ola.csv
+├── README.md
+└── requirements.txt
+```
+
+## How to Run the Project
 
 ### 1. Clone the Repository
 
@@ -141,26 +152,29 @@ git clone https://github.com/RabiyathulFathimaA/Ola-Bike-Ride-Demand-Prediction.
 cd Ola-Bike-Ride-Demand-Prediction
 ```
 
-### 3. Install Dependencies
+### 3. Install Required Libraries
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Open Jupyter Notebook
+### 4. Launch Jupyter Notebook
 
 ```bash
 jupyter notebook
 ```
 
-### 5. Run the Notebook
+Open `Ola_Bike_Demand_Prediction.ipynb` and run the notebook cells.
 
-Open `Ola_Bike_Demand_Prediction.ipynb` and execute the cells sequentially.
+## Project Files
 
-Make sure `ola.csv` is available in the same project folder.
+- **Ola_Bike_Demand_Prediction.ipynb** – Complete Python implementation, analysis, visualizations, and model evaluation.
+- **ola.csv** – Dataset used for the project.
+- **requirements.txt** – Required Python libraries.
+- **README.md** – Project documentation.
 
 ## Conclusion
 
-This project provided practical experience in data preprocessing, exploratory data analysis, feature engineering, classification, regression and model evaluation.
+This project provided practical experience in data preprocessing, exploratory data analysis, feature engineering, classification, regression, and model evaluation.
 
-It also demonstrated the importance of comparing machine learning models against a baseline and understanding model limitations.
+Comparing different regression models with a baseline helped identify the limitations of the selected features and understand the importance of model evaluation.
