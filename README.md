@@ -17,12 +17,12 @@ The project includes Exploratory Data Analysis (EDA), Feature Engineering, Deman
 
 ## Dataset Information
 
-- Dataset file: `ola.csv`
-- Total records: 10,886
-- Original features: 9
-- Date range: January 2011 – March 2012
-- Target variable for regression: `count`
-- Target variable for classification: `demand_level`
+- **Dataset file:** `ola.csv`
+- **Total records:** 10,886
+- **Original features:** 9
+- **Date range:** January 1, 2011 – March 29, 2012
+- **Regression target variable:** `count`
+- **Classification target variable:** `demand_level`
 
 ### Original Dataset Columns
 
@@ -35,6 +35,8 @@ The project includes Exploratory Data Analysis (EDA), Feature Engineering, Deman
 - `casual`
 - `registered`
 - `count`
+
+**Note:** This dataset is used for educational and machine learning practice purposes. Its original source has not been independently verified.
 
 ## Technologies Used
 
@@ -50,7 +52,7 @@ The project includes Exploratory Data Analysis (EDA), Feature Engineering, Deman
 
 1. Data Loading
 2. Data Understanding
-3. Data Cleaning
+3. Data Cleaning and Preprocessing
 4. Exploratory Data Analysis
 5. Feature Engineering
 6. Bike Demand Classification
@@ -71,11 +73,11 @@ The following features were created:
 - Hour Sine and Cosine
 - Month Sine and Cosine
 
-The final processed dataset contains 10,886 records and 20 columns.
+The final processed dataset contains **10,886 records and 20 columns**.
 
 ## Exploratory Data Analysis
 
-The project includes visualizations such as:
+The project includes the following visualizations:
 
 - Average Bike Demand by Hour
 - Bike Demand Distribution
@@ -83,6 +85,8 @@ The project includes visualizations such as:
 - Weekday vs Weekend Demand
 - Feature Correlation Heatmap
 - Actual vs Predicted Bike Demand
+- Feature Importance
+- Confusion Matrix
 
 ## Classification Model
 
@@ -96,7 +100,7 @@ Bike demand was classified into three categories:
 
 **Classification Accuracy:** 31.04%
 
-The classification results indicate that the model has limited predictive performance with the selected features.
+The classification results indicate limited predictive performance with the selected features.
 
 ## Regression Models
 
@@ -119,9 +123,10 @@ A Baseline Model using `DummyRegressor` was also implemented for comparison.
 
 ### Model Evaluation
 
-The Baseline Model achieved the lowest MAE of 51.765.
-
-The Linear Regression and Random Forest models produced similar results, while the Decision Tree model performed comparatively worse.
+- The Baseline Model achieved the lowest MAE of **51.765**.
+- Linear Regression achieved an MAE of **51.802**.
+- Random Forest achieved an MAE of **52.502**.
+- Decision Tree performed comparatively worse with an MAE of **69.505**.
 
 The near-zero and negative R² scores indicate that the regression models did not explain the variation in bike rental demand effectively.
 
@@ -168,7 +173,7 @@ Open `Ola_Bike_Demand_Prediction.ipynb` and run the notebook cells.
 
 ## Project Files
 
-- **Ola_Bike_Demand_Prediction.ipynb** – Complete Python implementation, analysis, visualizations, and model evaluation.
+- **Ola_Bike_Demand_Prediction.ipynb** – Complete Python implementation, data analysis, visualizations, and model evaluation.
 - **ola.csv** – Dataset used for the project.
 - **requirements.txt** – Required Python libraries.
 - **README.md** – Project documentation.
@@ -178,3 +183,5 @@ Open `Ola_Bike_Demand_Prediction.ipynb` and run the notebook cells.
 This project provided practical experience in data preprocessing, exploratory data analysis, feature engineering, classification, regression, and model evaluation.
 
 Comparing different regression models with a baseline helped identify the limitations of the selected features and understand the importance of model evaluation.
+
+The project also demonstrated that model performance should be evaluated objectively rather than assuming that a more complex algorithm will always produce better results.
