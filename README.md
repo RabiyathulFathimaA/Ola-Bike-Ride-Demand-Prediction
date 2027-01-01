@@ -27,6 +27,8 @@ Both classification and regression techniques are explored to understand and eva
 - **Date Range:** January 1, 2011 – March 29, 2012
 - **Regression Target:** `count`
 - **Classification Target:** `demand_level`
+  
+Dataset Note: This dataset is used for educational and machine learning practice purposes. Its original source has not been independently verified.
 
 ### Original Dataset Columns
 
